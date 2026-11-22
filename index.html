@@ -7,22 +7,29 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="sidebar-open">
     <!-- Navigation -->
-    <nav class="navbar">
-        <div class="container">
-            <div class="logo">Vivian Naadu Provencal</div>
-            <ul class="nav-links">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#leadership">Leadership</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#contact">Contact</a></li>
-                <li><a href="./Vivan's_CV.pdf" target="_blank" class="cv-link">View CV</a></li>
-            </ul>
+    <button class="sidebar-toggle" type="button" aria-label="Open navigation" aria-controls="site-sidebar" aria-expanded="true">
+        <i class="fas fa-bars" aria-hidden="true"></i>
+    </button>
+    <nav class="sidebar" id="site-sidebar" aria-label="Main navigation" aria-hidden="false">
+        <div class="sidebar-header">
+            <a class="logo" href="#home">Vivian Naadu Provencal</a>
+            <button class="sidebar-close" type="button" aria-label="Close navigation">
+                <i class="fas fa-xmark" aria-hidden="true"></i>
+            </button>
         </div>
+        <ul class="nav-links">
+            <li><a href="#home"><i class="fas fa-house" aria-hidden="true"></i><span>Home</span></a></li>
+            <li><a href="#about"><i class="fas fa-user" aria-hidden="true"></i><span>About</span></a></li>
+            <li><a href="#leadership"><i class="fas fa-people-group" aria-hidden="true"></i><span>Leadership</span></a></li>
+            <li><a href="#projects"><i class="fas fa-folder-open" aria-hidden="true"></i><span>Projects</span></a></li>
+            <li><a href="#skills"><i class="fas fa-lightbulb" aria-hidden="true"></i><span>Skills</span></a></li>
+            <li><a href="#contact"><i class="fas fa-envelope" aria-hidden="true"></i><span>Contact</span></a></li>
+            <li><a href="./Vivan's_CV.pdf" target="_blank" class="cv-link"><i class="fas fa-file-lines" aria-hidden="true"></i><span>View CV</span></a></li>
+        </ul>
     </nav>
+    <button class="sidebar-backdrop" type="button" aria-label="Close navigation"></button>
 
     <!-- Hero Section -->
     <section id="home" class="hero">
@@ -318,6 +325,38 @@
 
     <!-- Scripts -->
     <script>
+        const sidebar = document.querySelector('.sidebar');
+        const sidebarToggle = document.querySelector('.sidebar-toggle');
+        const sidebarClose = document.querySelector('.sidebar-close');
+        const sidebarBackdrop = document.querySelector('.sidebar-backdrop');
+
+        function setSidebarOpen(isOpen, restoreFocus = false) {
+            document.body.classList.toggle('sidebar-open', isOpen);
+            sidebarToggle.setAttribute('aria-expanded', String(isOpen));
+            sidebar.setAttribute('aria-hidden', String(!isOpen));
+            sidebar.inert = !isOpen;
+
+            if (restoreFocus) {
+                (isOpen ? sidebarClose : sidebarToggle).focus();
+            }
+        }
+
+        if (window.matchMedia('(max-width: 768px)').matches) {
+            setSidebarOpen(false);
+        }
+
+        sidebarToggle.addEventListener('click', () => setSidebarOpen(true, true));
+        sidebarClose.addEventListener('click', () => setSidebarOpen(false, true));
+        sidebarBackdrop.addEventListener('click', () => setSidebarOpen(false));
+        sidebar.querySelectorAll('a[href^="#"]').forEach(link => {
+            link.addEventListener('click', () => setSidebarOpen(false));
+        });
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && document.body.classList.contains('sidebar-open')) {
+                setSidebarOpen(false, true);
+            }
+        });
+
         // Adjust hero background overlay opacity
         const hero = document.querySelector('.hero');
         if (hero) {
