@@ -85,9 +85,6 @@
             <h2>Leadership & Community Impact</h2>
             <div class="leadership-grid">
                 <div class="leadership-card">
-                    <div class="leadership-icon">
-                        <i class="fas fa-landmark" aria-hidden="true"></i>
-                    </div>
                     <h3>Treasurer, I-GEN Leadership Club</h3>
                     <p class="duration">2024 – 2025</p>
                     <ul>
@@ -97,9 +94,6 @@
                     </ul>
                 </div>
                 <div class="leadership-card">
-                    <div class="leadership-icon">
-                        <i class="fas fa-hand-holding-heart" aria-hidden="true"></i>
-                    </div>
                     <h3>Refugee Support Initiative</h3>
                     <p class="duration">Cause Promotion Project</p>
                     <ul>
@@ -376,15 +370,14 @@
             }
         });
 
-        // Soft classic slate gradient overlay for hero image
+        // Serene Cool Blues gradient overlay for hero image
         const hero = document.querySelector('.hero');
         if (hero) {
-            hero.style.backgroundImage = `linear-gradient(135deg, rgba(24, 31, 40, 0.78), rgba(34, 43, 53, 0.66)), url('./images/img_2.jpeg')`;
+            hero.style.backgroundImage = `linear-gradient(135deg, rgba(27, 38, 49, 0.82), rgba(53, 74, 79, 0.72)), url('./images/img_2.jpeg')`;
         }
 
-        // Smooth scroll for anchor links & active nav state
-        const navSectionLinks = document.querySelectorAll('.sidebar .nav-links a[href^="#"]');
-        navSectionLinks.forEach(link => {
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(link => {
             link.addEventListener('click', function (e) {
                 const href = this.getAttribute('href');
                 if (!href || href === '#' || href === '#cv') return;
@@ -396,22 +389,6 @@
                 }
             });
         });
-
-        const sections = document.querySelectorAll('section[id]');
-        if (sections.length && navSectionLinks.length && 'IntersectionObserver' in window) {
-            const observer = new IntersectionObserver(entries => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        const id = entry.target.getAttribute('id');
-                        navSectionLinks.forEach(link => {
-                            link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
-                        });
-                    }
-                });
-            }, { rootMargin: '-35% 0px -55% 0px' });
-
-            sections.forEach(section => observer.observe(section));
-        }
 
     </script>
 </body>
