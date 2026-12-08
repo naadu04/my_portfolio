@@ -1,20 +1,21 @@
 /* ==========================================================================
-   Calm & Classic — 4-Shade Cool Blues Palette
-   1. #1B2631  Deep Midnight Blue  (structure, headings, primary dark surfaces)
-   2. #354A4F  Serene Slate Teal   (refined #3F4E4F — body copy, subtle accents)
-   3. #9DC1D0  Tranquil Mist Blue  (refined #A5C8D6 — soft highlights, icons)
-   4. #ECF2F5  Pale Ice Mist       (refined #F0F4F8 / #D9E4E0 — soft canvas)
+   Calm & Classic — Refined 4-Shade Cool Blues Palette
+   1. #1D2C3A  Deep Midnight Blue  (sidebar, footer, headings, primary dark UI)
+   2. #3B5966  Serene Ocean Slate  (refined #3F4E4F — body copy, accents, hovers)
+   3. #84B3C7  Tranquil Sky Mist   (refined #A5C8D6 — highlights, icons, borders)
+   4. #E6EFF1  Soft Seafoam Mist   (refined #F0F4F8 / #D9E4E0 — calm canvas)
    ========================================================================== */
 
 :root {
-    --blue-deep: #1B2631;
-    --blue-slate: #354A4F;
-    --blue-mist: #9DC1D0;
-    --blue-ice: #ECF2F5;
+    --blue-deep: #1D2C3A;
+    --blue-slate: #3B5966;
+    --blue-mist: #84B3C7;
+    --blue-ice: #E6EFF1;
+    --surface-mist: #F5F8FA;
     --surface-white: #FFFFFF;
-    --border-soft: rgba(27, 38, 49, 0.1);
-    --border-mist: rgba(157, 193, 208, 0.45);
-    --shadow-calm: 0 6px 22px rgba(27, 38, 49, 0.05);
+    --border-soft: rgba(29, 44, 58, 0.09);
+    --border-mist: rgba(132, 179, 199, 0.52);
+    --shadow-calm: 0 8px 24px rgba(29, 44, 58, 0.06);
 
     --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
     --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -41,7 +42,7 @@ body {
     font-family: var(--font-sans);
     line-height: 1.7;
     color: var(--blue-slate);
-    background-color: var(--surface-white);
+    background-color: var(--surface-mist);
     transition: padding-left 0.3s ease;
 }
 
@@ -144,14 +145,14 @@ section h2,
 .nav-links .cv-link {
     background-color: var(--blue-slate);
     color: var(--surface-white);
-    border: 1px solid rgba(157, 193, 208, 0.25);
+    border: 1px solid rgba(132, 179, 199, 0.35);
     font-weight: 600;
     margin-top: 0.75rem;
 }
 
 .nav-links .cv-link:hover,
 .nav-links .cv-link:focus-visible {
-    background-color: #425B61;
+    background-color: #496D7C;
     color: var(--surface-white);
 }
 
@@ -198,7 +199,7 @@ section h2,
    ========================================================================== */
 
 .hero {
-    background: linear-gradient(135deg, rgba(27, 38, 49, 0.82), rgba(53, 74, 79, 0.72)),
+    background: linear-gradient(135deg, rgba(29, 44, 58, 0.84), rgba(59, 89, 102, 0.72)),
                 url("images/img_2.jpeg") center/cover no-repeat;
     color: var(--surface-white);
     padding: 120px 0 108px;
@@ -266,7 +267,7 @@ section h2,
 }
 
 .hero .btn-primary:hover {
-    background-color: #B4D2DE;
+    background-color: #9CC5D6;
 }
 
 .btn-secondary {
@@ -293,7 +294,7 @@ section h2,
 .btn-github:hover,
 .btn-retail-analysis:hover,
 .btn-youtube:hover {
-    background-color: #DDE8ED;
+    background-color: #D7E5E9;
     border-color: var(--blue-slate);
 }
 
@@ -370,7 +371,7 @@ section h2,
 
 .stat h3 {
     font-family: var(--font-serif);
-    color: var(--blue-deep);
+    color: var(--blue-slate);
     font-size: 2.3rem;
     font-weight: 600;
     line-height: 1.15;
@@ -389,7 +390,7 @@ section h2,
 
 .leadership {
     padding: 88px 0;
-    background-color: var(--surface-white);
+    background-color: var(--surface-mist);
 }
 
 .leadership-grid {
@@ -399,11 +400,12 @@ section h2,
 }
 
 .leadership-card {
-    background: var(--blue-ice);
+    background: var(--surface-white);
     padding: 2.2rem;
     border-radius: var(--radius);
     border: 1px solid var(--border-soft);
     border-left: 4px solid var(--blue-mist);
+    box-shadow: var(--shadow-calm);
     transition: var(--transition);
 }
 
@@ -556,7 +558,7 @@ section h2,
 
 .skills-section {
     padding: 88px 0;
-    background-color: var(--surface-white);
+    background-color: var(--surface-mist);
 }
 
 .skills-grid {
@@ -567,10 +569,11 @@ section h2,
 }
 
 .skills-card {
-    background: var(--blue-ice);
+    background: var(--surface-white);
     padding: 2rem;
     border-radius: var(--radius);
     border: 1px solid var(--border-soft);
+    box-shadow: var(--shadow-calm);
 }
 
 .skills-card-header {
@@ -600,7 +603,7 @@ section h2,
 
 .skill-tag {
     display: inline-block;
-    background: var(--surface-white);
+    background: var(--blue-ice);
     color: var(--blue-deep);
     border: 1px solid var(--border-mist);
     padding: 0.45rem 0.92rem;
@@ -610,10 +613,11 @@ section h2,
 }
 
 .certifications {
-    background: var(--blue-ice);
+    background: var(--surface-white);
     padding: 2.15rem;
     border-radius: var(--radius);
     border: 1px solid var(--border-soft);
+    box-shadow: var(--shadow-calm);
 }
 
 .certifications h3 {
@@ -631,7 +635,7 @@ section h2,
 }
 
 .cert-item {
-    background: var(--surface-white);
+    background: var(--blue-ice);
     padding: 1.3rem 1.4rem;
     border-radius: var(--radius);
     border: 1px solid var(--border-soft);
