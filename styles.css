@@ -1,19 +1,20 @@
 /* ==========================================================================
-   Calm & Classic — Nordic Fjord Blue Theme
+   Navy, Blue, Dusty Rose & Warm Cream Theme
    ========================================================================== */
 
 :root {
-    --fjord-deep: #1D3042;
-    --fjord-body: #44596D;
-    --nordic-blue: #48789E;
-    --nordic-blue-hover: #3B678A;
-    --nordic-accent: #5C8EB5;
-    --nordic-tint: #9CC0DB;
-    --cloud-bg: #F7F9FB;
-    --cloud-band: #EFF4F8;
+    --navy: #16293F;          /* sidebar, footer, headings */
+    --blue: #4A7BA7;          /* secondary accent & View CV button */
+    --blue-hover: #3B6890;
+    --accent: #D98E9A;        /* dusty rose */
+    --accent-hover: #C77685;  /* slightly deeper on hover */
+    --accent-text: #A8566A;   /* for rose-colored text */
+    --bg: #FAF7F2;            /* warm cream page background */
+    --bg-band: #F4EFE7;       /* soft alternating cream surface */
+    --text-muted: #425161;
     --surface-white: #FFFFFF;
-    --border-divider: #DCE5EE;
-    --shadow-calm: 0 8px 24px rgba(29, 48, 66, 0.05);
+    --border-divider: #E5DDD2;
+    --shadow-calm: 0 8px 24px rgba(22, 41, 63, 0.05);
 
     --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
     --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -39,8 +40,8 @@ html {
 body {
     font-family: var(--font-sans);
     line-height: 1.7;
-    color: var(--fjord-body);
-    background-color: var(--cloud-bg);
+    color: var(--text-muted);
+    background: var(--bg);
     transition: padding-left 0.3s ease;
 }
 
@@ -54,7 +55,7 @@ body.sidebar-open {
     padding: 0 24px;
 }
 
-section h2,
+h2,
 .skills-section .section-title {
     font-family: var(--font-serif);
     font-size: 2.25rem;
@@ -62,8 +63,25 @@ section h2,
     letter-spacing: -0.01em;
     line-height: 1.25;
     text-align: center;
-    color: var(--fjord-deep);
+    color: var(--navy);
     margin-bottom: 2.75rem;
+}
+
+/* Small underline under section headings like "About Me" */
+h2::after,
+.skills-section .section-title::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 4px;
+    background: var(--accent);
+    margin: 8px auto 0;
+    border-radius: 2px;
+}
+
+/* Bold highlight phrases in text */
+strong.highlight {
+    color: var(--accent-text);
 }
 
 /* ==========================================================================
@@ -75,10 +93,10 @@ section h2,
     inset: 0 auto 0 0;
     width: 260px;
     padding: 1.65rem 1.1rem;
-    background-color: var(--fjord-deep);
-    color: var(--cloud-bg);
+    background-color: var(--navy);
+    color: var(--bg);
     z-index: 100;
-    border-right: 1px solid rgba(220, 229, 238, 0.14);
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
     overflow-y: auto;
     transform: translateX(-100%);
     transition: transform 0.3s ease;
@@ -94,7 +112,7 @@ section h2,
     align-items: center;
     gap: 0.75rem;
     padding: 0.25rem 0.45rem 1.35rem;
-    border-bottom: 1px solid rgba(220, 229, 238, 0.16);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .logo {
@@ -114,7 +132,7 @@ section h2,
 }
 
 .nav-links a {
-    color: rgba(247, 249, 251, 0.84);
+    color: rgba(250, 247, 242, 0.84);
     text-decoration: none;
     font-size: 0.94rem;
     font-weight: 500;
@@ -124,46 +142,58 @@ section h2,
     gap: 0.85rem;
     padding: 0.72rem 0.85rem;
     border-radius: var(--radius);
+    border-left: 3px solid transparent;
 }
 
-.nav-links a:hover,
-.nav-links a:focus-visible {
+/* Sidebar: active and hover item */
+.nav a:hover,
+.nav a.active,
+.nav-links a:not(.btn-cv):hover,
+.nav-links a:not(.btn-cv):focus-visible,
+.nav-links a:not(.btn-cv).active {
     color: var(--surface-white);
-    background-color: rgba(92, 142, 181, 0.18);
+    border-left: 3px solid var(--accent);
+    background: rgba(255, 255, 255, 0.06);
     outline: none;
 }
 
 .nav-links a i {
     width: 1.15rem;
     text-align: center;
-    color: var(--nordic-tint);
+    color: var(--accent);
     font-size: 0.94rem;
 }
 
+/* Keep "View CV" blue so the two buttons don't compete */
+.btn-cv,
 .nav-links .cv-link {
-    background-color: var(--nordic-blue);
-    color: var(--surface-white);
-    border: 1px solid rgba(220, 229, 238, 0.22);
+    background: var(--blue);
+    color: #fff;
+    border-left: 3px solid transparent;
     font-weight: 600;
     margin-top: 0.75rem;
 }
 
+.btn-cv i,
 .nav-links .cv-link i {
-    color: var(--surface-white);
+    color: #fff;
 }
 
+.btn-cv:hover,
+.btn-cv:focus-visible,
 .nav-links .cv-link:hover,
 .nav-links .cv-link:focus-visible {
-    background-color: var(--nordic-blue-hover);
-    color: var(--surface-white);
+    background: var(--blue-hover);
+    color: #fff;
+    outline: none;
 }
 
 .sidebar-toggle,
 .sidebar-close {
-    border: 1px solid rgba(220, 229, 238, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.16);
     border-radius: var(--radius);
     color: var(--surface-white);
-    background-color: var(--fjord-deep);
+    background-color: var(--navy);
     cursor: pointer;
     font-size: 1rem;
     width: 40px;
@@ -180,12 +210,12 @@ section h2,
     top: 1rem;
     left: 1rem;
     z-index: 110;
-    box-shadow: 0 4px 14px rgba(29, 48, 66, 0.22);
+    box-shadow: 0 4px 14px rgba(22, 41, 63, 0.24);
 }
 
 .sidebar-toggle:hover,
 .sidebar-close:hover {
-    background-color: var(--nordic-blue);
+    background-color: var(--blue);
 }
 
 .sidebar-open .sidebar-toggle {
@@ -201,7 +231,7 @@ section h2,
    ========================================================================== */
 
 .hero {
-    background: linear-gradient(rgba(34, 56, 78, 0.82), rgba(34, 56, 78, 0.82)),
+    background: linear-gradient(rgba(22, 41, 63, 0.82), rgba(22, 41, 63, 0.82)),
                 url("images/img_2.jpeg") center/cover no-repeat;
     color: var(--surface-white);
     padding: 120px 0 108px;
@@ -226,13 +256,13 @@ section h2,
     font-size: 1.35rem;
     font-weight: 500;
     margin-bottom: 0.85rem;
-    color: var(--nordic-tint);
+    color: var(--accent);
 }
 
 .description {
     font-size: 1.08rem;
     margin-bottom: 2rem;
-    color: rgba(247, 249, 251, 0.92);
+    color: rgba(250, 247, 242, 0.92);
 }
 
 /* ==========================================================================
@@ -254,24 +284,26 @@ section h2,
     cursor: pointer;
 }
 
+/* Main call to action: "Get In Touch" */
 .btn-primary {
-    background-color: var(--nordic-blue);
-    color: var(--surface-white);
+    background: var(--accent);
+    color: var(--navy);
+    font-weight: 500;
 }
 
 .btn-primary:hover {
-    background-color: var(--nordic-blue-hover);
+    background: var(--accent-hover);
 }
 
 .btn-secondary {
-    background-color: var(--fjord-deep);
+    background-color: var(--navy);
     color: var(--surface-white);
     padding: 0.58rem 1.15rem;
     font-size: 0.88rem;
 }
 
 .btn-secondary:hover {
-    background-color: var(--nordic-blue);
+    background-color: var(--blue);
 }
 
 .btn-github,
@@ -279,16 +311,16 @@ section h2,
 .btn-youtube {
     padding: 0.58rem 1.1rem;
     font-size: 0.88rem;
-    background-color: var(--cloud-bg);
-    color: var(--fjord-deep);
+    background-color: var(--bg);
+    color: var(--navy);
     border-color: var(--border-divider);
 }
 
 .btn-github:hover,
 .btn-retail-analysis:hover,
 .btn-youtube:hover {
-    background-color: var(--cloud-band);
-    border-color: var(--nordic-accent);
+    background-color: var(--bg-band);
+    border-color: var(--accent);
 }
 
 /* ==========================================================================
@@ -297,7 +329,7 @@ section h2,
 
 .about {
     padding: 88px 0;
-    background-color: var(--cloud-band);
+    background-color: var(--bg);
 }
 
 .about-content {
@@ -333,7 +365,7 @@ section h2,
     margin-bottom: 1.1rem;
     font-size: 1.02rem;
     line-height: 1.8;
-    color: var(--fjord-body);
+    color: var(--text-muted);
 }
 
 .about-text p:last-child {
@@ -341,7 +373,7 @@ section h2,
 }
 
 .about-text strong {
-    color: var(--fjord-deep);
+    color: var(--navy);
     font-weight: 600;
 }
 
@@ -364,7 +396,7 @@ section h2,
 
 .stat h3 {
     font-family: var(--font-serif);
-    color: var(--nordic-blue);
+    color: var(--blue);
     font-size: 2.3rem;
     font-weight: 600;
     line-height: 1.15;
@@ -372,7 +404,7 @@ section h2,
 }
 
 .stat p {
-    color: var(--fjord-body);
+    color: var(--text-muted);
     font-size: 0.92rem;
     font-weight: 500;
 }
@@ -383,7 +415,7 @@ section h2,
 
 .leadership {
     padding: 88px 0;
-    background-color: var(--cloud-bg);
+    background-color: var(--bg-band);
 }
 
 .leadership-grid {
@@ -397,25 +429,25 @@ section h2,
     padding: 2.2rem;
     border-radius: var(--radius);
     border: 1px solid var(--border-divider);
-    border-left: 4px solid var(--nordic-accent);
+    border-left: 4px solid var(--accent);
     box-shadow: var(--shadow-calm);
     transition: var(--transition);
 }
 
 .leadership-card:hover {
-    border-left-color: var(--fjord-deep);
+    border-left-color: var(--blue);
 }
 
 .leadership-card h3 {
     font-family: var(--font-serif);
-    color: var(--fjord-deep);
+    color: var(--navy);
     font-size: 1.35rem;
     font-weight: 600;
     margin-bottom: 0.35rem;
 }
 
 .leadership-card .duration {
-    color: var(--nordic-blue);
+    color: var(--accent-text);
     font-weight: 600;
     font-size: 0.9rem;
     margin-bottom: 1.1rem;
@@ -429,13 +461,13 @@ section h2,
 
 .leadership-card li {
     padding: 0.35rem 0;
-    color: var(--fjord-body);
+    color: var(--text-muted);
     font-size: 0.96rem;
     line-height: 1.65;
 }
 
 .leadership-card li::marker {
-    color: var(--nordic-accent);
+    color: var(--blue);
 }
 
 /* ==========================================================================
@@ -444,11 +476,11 @@ section h2,
 
 .projects {
     padding: 88px 0;
-    background-color: var(--cloud-band);
+    background-color: var(--bg);
 }
 
 .projects h2 {
-    margin-bottom: 0.85rem;
+    margin-bottom: 0.95rem;
 }
 
 .projects-subtitle {
@@ -456,7 +488,7 @@ section h2,
     font-size: 1.04rem;
     max-width: 620px;
     margin: 0 auto 3rem;
-    color: var(--fjord-body);
+    color: var(--text-muted);
 }
 
 .projects-grid {
@@ -477,13 +509,13 @@ section h2,
 }
 
 .project-card:hover {
-    border-color: var(--nordic-accent);
+    border-color: var(--accent);
 }
 
 .project-image {
     overflow: hidden;
     height: 200px;
-    background-color: var(--cloud-bg);
+    background-color: var(--bg-band);
     border-bottom: 1px solid var(--border-divider);
 }
 
@@ -511,12 +543,12 @@ section h2,
     font-size: 1.32rem;
     font-weight: 600;
     margin-bottom: 0.7rem;
-    color: var(--fjord-deep);
+    color: var(--navy);
 }
 
 .project-info p {
     margin-bottom: 1.2rem;
-    color: var(--fjord-body);
+    color: var(--text-muted);
     font-size: 0.95rem;
     line-height: 1.65;
 }
@@ -529,8 +561,8 @@ section h2,
 }
 
 .project-tags span {
-    background-color: var(--cloud-bg);
-    color: var(--fjord-deep);
+    background-color: var(--bg);
+    color: var(--navy);
     border: 1px solid var(--border-divider);
     padding: 0.28rem 0.75rem;
     border-radius: 999px;
@@ -551,7 +583,7 @@ section h2,
 
 .skills-section {
     padding: 88px 0;
-    background-color: var(--cloud-bg);
+    background-color: var(--bg-band);
 }
 
 .skills-grid {
@@ -577,13 +609,13 @@ section h2,
 }
 
 .skills-card-header i {
-    color: var(--nordic-blue);
+    color: var(--blue);
     font-size: 1.1rem;
 }
 
 .skills-card-header h3 {
     font-family: var(--font-serif);
-    color: var(--fjord-deep);
+    color: var(--navy);
     font-size: 1.28rem;
     font-weight: 600;
 }
@@ -596,8 +628,8 @@ section h2,
 
 .skill-tag {
     display: inline-block;
-    background: var(--cloud-band);
-    color: var(--fjord-deep);
+    background: var(--bg);
+    color: var(--navy);
     border: 1px solid var(--border-divider);
     padding: 0.45rem 0.92rem;
     border-radius: 999px;
@@ -615,7 +647,7 @@ section h2,
 
 .certifications h3 {
     font-family: var(--font-serif);
-    color: var(--fjord-deep);
+    color: var(--navy);
     font-size: 1.3rem;
     font-weight: 600;
     margin-bottom: 1.35rem;
@@ -628,14 +660,14 @@ section h2,
 }
 
 .cert-item {
-    background: var(--cloud-bg);
+    background: var(--bg);
     padding: 1.3rem 1.4rem;
     border-radius: var(--radius);
     border: 1px solid var(--border-divider);
-    border-left: 3px solid var(--nordic-accent);
+    border-left: 3px solid var(--accent);
     font-size: 0.94rem;
     line-height: 1.6;
-    color: var(--fjord-body);
+    color: var(--text-muted);
 }
 
 /* ==========================================================================
@@ -644,18 +676,18 @@ section h2,
 
 .contact {
     padding: 88px 0;
-    background-color: var(--cloud-band);
+    background-color: var(--bg);
 }
 
 .contact h2 {
-    margin-bottom: 0.85rem;
+    margin-bottom: 0.95rem;
 }
 
 .contact-subtitle {
     text-align: center;
     font-size: 1.06rem;
     margin-bottom: 2.5rem;
-    color: var(--fjord-body);
+    color: var(--text-muted);
 }
 
 .contact-form {
@@ -677,7 +709,7 @@ section h2,
     margin-bottom: 0.45rem;
     font-size: 0.9rem;
     font-weight: 600;
-    color: var(--fjord-deep);
+    color: var(--navy);
 }
 
 .form-group input,
@@ -686,8 +718,8 @@ section h2,
     padding: 0.78rem 0.92rem;
     border: 1px solid var(--border-divider);
     border-radius: var(--radius);
-    background-color: var(--cloud-bg);
-    color: var(--fjord-deep);
+    background-color: var(--bg);
+    color: var(--navy);
     font-family: inherit;
     font-size: 0.98rem;
     transition: var(--transition);
@@ -697,8 +729,8 @@ section h2,
 .form-group textarea:focus {
     outline: none;
     background-color: var(--surface-white);
-    border-color: var(--nordic-accent);
-    box-shadow: 0 0 0 3px rgba(92, 142, 181, 0.22);
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(74, 123, 167, 0.2);
 }
 
 .contact-form button {
@@ -712,8 +744,8 @@ section h2,
    ========================================================================== */
 
 .footer {
-    background-color: var(--fjord-deep);
-    color: var(--cloud-bg);
+    background-color: var(--navy);
+    color: var(--bg);
     padding: 3.5rem 0 1.4rem;
 }
 
@@ -729,11 +761,11 @@ section h2,
     font-size: 1.12rem;
     font-weight: 600;
     margin-bottom: 0.95rem;
-    color: var(--nordic-tint);
+    color: var(--accent);
 }
 
 .footer-section p {
-    color: rgba(247, 249, 251, 0.82);
+    color: rgba(250, 247, 242, 0.82);
     font-size: 0.94rem;
 }
 
@@ -742,7 +774,7 @@ section h2,
 }
 
 .footer-section a {
-    color: rgba(247, 249, 251, 0.82);
+    color: rgba(250, 247, 242, 0.82);
     text-decoration: none;
     font-size: 0.94rem;
     transition: var(--transition);
@@ -757,8 +789,8 @@ section h2,
 .footer-bottom {
     text-align: center;
     padding-top: 1.6rem;
-    border-top: 1px solid rgba(220, 229, 238, 0.16);
-    color: rgba(247, 249, 251, 0.72);
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    color: rgba(250, 247, 242, 0.72);
     font-size: 0.88rem;
 }
 
@@ -793,7 +825,7 @@ section h2,
         inset: 0;
         z-index: 99;
         border: 0;
-        background-color: rgba(29, 48, 66, 0.55);
+        background-color: rgba(22, 41, 63, 0.55);
     }
 
     .hero {
@@ -837,7 +869,7 @@ section h2,
         padding: 1.65rem;
     }
 
-    section h2,
+    h2,
     .skills-section .section-title {
         font-size: 1.9rem;
     }

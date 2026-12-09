@@ -24,13 +24,13 @@
             </button>
         </div>
         <ul class="nav-links">
-            <li><a href="#home"><i class="fas fa-house" aria-hidden="true"></i><span>Home</span></a></li>
+            <li><a href="#home" class="active"><i class="fas fa-house" aria-hidden="true"></i><span>Home</span></a></li>
             <li><a href="#about"><i class="fas fa-user" aria-hidden="true"></i><span>About</span></a></li>
             <li><a href="#leadership"><i class="fas fa-people-group" aria-hidden="true"></i><span>Leadership</span></a></li>
             <li><a href="#projects"><i class="fas fa-folder-open" aria-hidden="true"></i><span>Projects</span></a></li>
             <li><a href="#skills"><i class="fas fa-lightbulb" aria-hidden="true"></i><span>Skills</span></a></li>
             <li><a href="#contact"><i class="fas fa-envelope" aria-hidden="true"></i><span>Contact</span></a></li>
-            <li><a href="./Vivan's_CV.pdf" target="_blank" class="cv-link"><i class="fas fa-file-lines" aria-hidden="true"></i><span>View CV</span></a></li>
+            <li><a href="./Vivan's_CV.pdf" target="_blank" class="cv-link btn-cv"><i class="fas fa-file-lines" aria-hidden="true"></i><span>View CV</span></a></li>
         </ul>
     </nav>
     <button class="sidebar-backdrop" type="button" aria-label="Close navigation"></button>
@@ -57,9 +57,9 @@
                     <img src="images/mine.jpeg" alt="Vivian Naadu Provencal" aria-hidden="false">
                 </div>
                 <div class="about-text">
-                    <p><strong>Business Analytics student</strong> at the University of Ghana with practical experience in data analysis, dashboard development, and financial record-keeping.</p>
-<p>During my 10-week internship at Only Quality Data (OQD), I worked with <strong>MySQL, Excel, Power BI, and Power Query</strong> and completed projects involving data preparation, analysis, visualization, and dashboard development. I also explored how Generative AI can support different stages of the analytics process.</p>
-<p>I enjoy exploring different tools and understanding how data can help solve real business problems. To me, every project is about both <strong>how to build it</strong> and <strong>why it matters</strong>.</p>
+                    <p><strong class="highlight">Business Analytics student</strong> at the University of Ghana with practical experience in data analysis, dashboard development, and financial record-keeping.</p>
+<p>During my 10-week internship at Only Quality Data (OQD), I worked with <strong class="highlight">MySQL, Excel, Power BI, and Power Query</strong> and completed projects involving data preparation, analysis, visualization, and dashboard development. I also explored how Generative AI can support different stages of the analytics process.</p>
+<p>I enjoy exploring different tools and understanding how data can help solve real business problems. To me, every project is about both <strong class="highlight">how to build it</strong> and <strong class="highlight">why it matters</strong>.</p>
 <p>Beyond analytics, I have also gained leadership experience through managing club funds as a Treasurer and taking part in community initiatives. These experiences have helped me develop my communication, teamwork, and problem-solving skills.</p>
                 </div>
             </div>
@@ -371,17 +371,21 @@
             }
         });
 
-        // Dusty slate blue translucent overlay for hero image
+        // Navy translucent overlay for hero image
         const hero = document.querySelector('.hero');
         if (hero) {
-            hero.style.backgroundImage = `linear-gradient(rgba(34, 56, 78, 0.82), rgba(34, 56, 78, 0.82)), url('./images/img_2.jpeg')`;
+            hero.style.backgroundImage = `linear-gradient(rgba(22, 41, 63, 0.82), rgba(22, 41, 63, 0.82)), url('./images/img_2.jpeg')`;
         }
 
-        // Smooth scroll for anchor links
-        document.querySelectorAll('a[href^="#"]').forEach(link => {
+        // Smooth scroll and active state for sidebar anchor links
+        const navSectionLinks = document.querySelectorAll('.sidebar .nav-links a[href^="#"]');
+        navSectionLinks.forEach(link => {
             link.addEventListener('click', function (e) {
                 const href = this.getAttribute('href');
                 if (!href || href === '#' || href === '#cv') return;
+
+                navSectionLinks.forEach(item => item.classList.remove('active'));
+                this.classList.add('active');
 
                 const target = document.querySelector(href);
                 if (target) {
